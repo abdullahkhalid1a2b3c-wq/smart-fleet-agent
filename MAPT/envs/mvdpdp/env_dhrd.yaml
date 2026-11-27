@@ -1,0 +1,16 @@
+scenario: dhrd
+interruptable: False
+
+n_frame: 49
+n_node: 36
+pack_size: 20
+
+n_tot_requests: 1000
+max_consider_requests: 200
+
+max_capacity: 6
+max_dist: 15
+dist_cost: 0.0
+
+info_batch_size: 0
+debug: False

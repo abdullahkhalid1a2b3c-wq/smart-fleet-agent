@@ -1,0 +1,11 @@
+numpy
+torch
+gymnasium
+dm-tree
+wandb
+pyyaml
+python-geohash
+rl4co==0.6.0
+tensorboardX
+ortools
+setproctitle
