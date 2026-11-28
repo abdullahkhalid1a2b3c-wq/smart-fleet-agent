@@ -1,0 +1,11 @@
+MAPT/venv/
+MAPT/__pycache__/
+**/__pycache__/
+*.pyc
+MAPT/wandb/
+MAPT/results/
+java-core/target/
+*.class
+*.log
+.idea/
+.vscode/
