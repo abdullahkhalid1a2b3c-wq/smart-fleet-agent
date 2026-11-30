@@ -1,0 +1,206 @@
+@startuml 02-routing-concurrency-ai-bridge
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam ArrowFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam dpi 140
+hide circle
+hide empty members
+
+package "com.stace.concurrency" {
+  class ZoneDispatchCoordinator {
+    - workers : Map<String, ZoneDispatchWorker>
+    + start() : void
+    + route(r : PickupRequest) : void
+    + stop() : void
+  }
+  class ZoneDispatchWorker {
+    - zoneId : String
+    - queue : BlockingQueue<PickupRequest>
+    - running : volatile boolean
+    + ZoneDispatchWorker(zoneId : String, grid : FleetDispatchGrid, strategy : DispatchStrategy)
+    + run() : void
+    + submit(r : PickupRequest) : void
+    + ingest(t : FleetTelemetry) : void
+    + shutdown() : void
+    - processRequest(r : PickupRequest) : void
+  }
+  class ReentrantReadWriteLock {
+    + readLock() : ReadLock
+    + writeLock() : WriteLock
+  }
+  class Runnable <<interface>> {
+    {abstract} + run() : void
+  }
+  class ExecutorService <<interface>> {
+    {abstract} + submit(task : Runnable) : Future
+    {abstract} + shutdown() : void
+  }
+}
+
+package "com.stace.routing" {
+  class DispatchStrategy <<interface>> {
+    {abstract} + decide(grid : FleetDispatchGrid, r : PickupRequest) : DispatchDecision
+  }
+  class RouterDispatchStrategy {
+    + decide(grid : FleetDispatchGrid, r : PickupRequest) : DispatchDecision
+  }
+  class DispatchDecision <<immutable>> {
+    - final requestId : String
+    - final vehicleId : String
+    + getRequestId() : String
+    + getVehicleId() : String
+    + getPlan() : RoutePlan
+  }
+  class RoutePlanner <<interface>> {
+    {abstract} + plan(v : VehicleState, r : PickupRequest) : RoutePlan
+  }
+  class RecursiveDetourRouter {
+    - maxDepth : int
+    + plan(v : VehicleState, r : PickupRequest) : RoutePlan
+    - findDetour(current : String, goal : String,\n    visited : Set<String>, depth : int) : Optional<List<String>>
+  }
+  class RouteGraph {
+    - adjacency : Map<String, List<RouteEdge>>
+    + addEdge(e : RouteEdge) : void
+    + neighbors(node : String) : List<RouteEdge>
+    + distance(a : String, b : String) : double
+  }
+  class RouteEdge <<immutable>> {
+    - final from : String
+    - final to : String
+    - final weight : double
+  }
+  class RoutePlan <<immutable>> {
+    - final vehicleId : String
+    - final stops : List<String>
+    - final totalCost : double
+    + getStops() : List<String>
+    + getTotalCost() : double
+  }
+}
+
+package "com.stace.bridge" {
+  class MaptDispatchStrategy {
+    + decide(grid : FleetDispatchGrid, r : PickupRequest) : DispatchDecision
+  }
+  class MaptClient <<interface>> {
+    {abstract} + requestAssignment(req : MaptRequest) : MaptResponse
+  }
+  class HttpMaptClient {
+    - baseUrl : String
+    - timeout : Duration
+    + requestAssignment(req : MaptRequest) : MaptResponse
+    - toJson(req : MaptRequest) : String
+    - fromJson(body : String) : MaptResponse
+  }
+  class HttpClient {
+    + send(req : HttpRequest) : HttpResponse
+  }
+  class MaptRequest <<immutable>> {
+    - final frame : int
+    - final vehicles : List<FleetTelemetry>
+    - final requests : List<PickupRequest>
+  }
+  class MaptResponse <<immutable>> {
+    - final assignments : Map<String, String>
+    - final nextNodes : Map<String, Integer>
+  }
+}
+
+package "MAPT (Python) : ai_server.py" {
+  class AiServer {
+    - policy : PointerTransformerPolicy
+    - device : torch.device
+    + load_model(model_path : str) : void
+    + dispatch(payload : dict) : dict
+    + health() : dict
+    + run(host : str, port : int) : void
+  }
+  class PointerTransformerPolicy {
+    - transformer : MultiAgentPointerTransformer
+    - optimizer : torch.optim.Adam
+    + get_actions(obs, rnn_states_actor, rnn_states_critic, deterministic)
+    + act(obs, rnn_states_actor, deterministic, temperature)
+    + evaluate_actions(obs, rnn_states_actor, rnn_states_critic, actions)
+    + save(save_dir, episode, is_best) : void
+    + restore(model_path) : void
+  }
+  class MultiAgentPointerTransformer {
+    - n_embd : int
+    - n_head : int
+    - use_ar : bool
+    - use_tsp : bool
+    + forward(obs, input_actions, deterministic, only_critic, temperature)
+  }
+  class Encoder {
+    + forward(x, mask, rel_mat)
+  }
+  class Decoder {
+    + forward(x, dec_mask, rel_mat, rep_enc, enc_mask, enc_rel_mat, use_kvcache)
+    + reset_kvcache() : void
+  }
+  class IterMixin {
+    + print_iter() : void
+  }
+  class "nn.Module" as Module <<torch>> {
+    + forward(*args)
+  }
+}
+
+package "com.stace.adt / com.stace.model" {
+  class FleetDispatchGrid
+  class VehicleState
+  class PickupRequest
+  class FleetTelemetry
+}
+
+' ---- polymorphism: strategies and clients behind interfaces
+RouterDispatchStrategy ..|> DispatchStrategy
+MaptDispatchStrategy ..|> DispatchStrategy
+RecursiveDetourRouter ..|> RoutePlanner
+HttpMaptClient ..|> MaptClient
+ZoneDispatchWorker ..|> Runnable
+
+' ---- composition / aggregation / association
+ZoneDispatchCoordinator "1" *-- "1..*" ZoneDispatchWorker
+ZoneDispatchCoordinator "1" --> "1" ExecutorService
+ZoneDispatchWorker "1" *-- "1" ReentrantReadWriteLock : guards grid
+ZoneDispatchWorker "*" --> "1" FleetDispatchGrid : shared
+ZoneDispatchWorker "*" --> "1" DispatchStrategy
+RouterDispatchStrategy "1" --> "1" RoutePlanner
+RecursiveDetourRouter "1" o-- "1" RouteGraph
+RouteGraph "1" *-- "0..*" RouteEdge
+MaptDispatchStrategy "1" --> "1" MaptClient
+HttpMaptClient "1" *-- "1" HttpClient
+MaptRequest "1" o-- "0..*" FleetTelemetry
+MaptRequest "1" o-- "0..*" PickupRequest
+DispatchDecision "1" o-- "0..1" RoutePlan
+
+' ---- dependencies
+DispatchStrategy ..> DispatchDecision
+DispatchStrategy ..> FleetDispatchGrid
+RoutePlanner ..> RoutePlan
+RoutePlanner ..> VehicleState
+MaptClient ..> MaptRequest
+MaptClient ..> MaptResponse
+HttpMaptClient ..> AiServer : HTTP POST /dispatch (JSON)
+
+' ---- python side
+AiServer "1" --> "1" PointerTransformerPolicy
+PointerTransformerPolicy "1" *-- "1" MultiAgentPointerTransformer
+MultiAgentPointerTransformer "1" *-- "1" Encoder
+MultiAgentPointerTransformer "1" *-- "1" Decoder
+MultiAgentPointerTransformer --|> Module
+MultiAgentPointerTransformer --|> IterMixin
+Encoder --|> Module
+Decoder --|> Module
+@enduml

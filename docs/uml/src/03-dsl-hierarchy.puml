@@ -1,0 +1,214 @@
+@startuml 03-dsl-hierarchy
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam ArrowFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam dpi 140
+hide circle
+hide empty members
+
+package "org.antlr.v4.runtime" {
+  class ParseTreeVisitor<T> <<interface>>
+  class AbstractParseTreeVisitor<T> <<abstract>>
+  class Lexer
+  class Parser
+  class ANTLRErrorListener <<interface>> {
+    {abstract} + syntaxError(recognizer, offendingSymbol, line : int,\n    charPositionInLine : int, msg : String, e : RecognitionException) : void
+  }
+  class BaseErrorListener {
+    + syntaxError(recognizer, offendingSymbol, line : int,\n    charPositionInLine : int, msg : String, e : RecognitionException) : void
+  }
+}
+
+package "com.stace.dsl.generated (from FleetPolicy.g4)" {
+  class FleetPolicyLexer
+  class FleetPolicyParser {
+    + program() : ProgramContext
+  }
+  class ProgramContext {
+    + accept(visitor : ParseTreeVisitor<T>) : T
+  }
+  class FleetPolicyVisitor<T> <<interface>> {
+    {abstract} + visitProgram(ctx) : T
+    {abstract} + visitRule(ctx) : T
+    {abstract} + visitCondition(ctx) : T
+    {abstract} + visitCommand(ctx) : T
+  }
+  class FleetPolicyBaseVisitor<T> {
+    + visitProgram(ctx) : T
+    + visitRule(ctx) : T
+    + visitCondition(ctx) : T
+    + visitCommand(ctx) : T
+  }
+}
+
+package "com.stace.dsl" {
+  class PolicyCompiler {
+    + compile(source : String) : PolicyProgram
+  }
+  class FleetPolicyAstVisitor {
+    + visitProgram(ctx) : PolicyNode
+    + visitRule(ctx) : PolicyNode
+    + visitCondition(ctx) : PolicyNode
+    + visitCommand(ctx) : PolicyNode
+  }
+  class PolicySyntaxErrorListener {
+    - errors : List<String>
+    + syntaxError(recognizer, offendingSymbol, line : int,\n    charPositionInLine : int, msg : String, e : RecognitionException) : void
+  }
+  class PolicySyntaxException {
+    - line : int
+    - column : int
+    + getLine() : int
+    + getColumn() : int
+  }
+  class IllegalArgumentException <<java.lang>>
+
+  class PolicyEngine {
+    - program : PolicyProgram
+    + PolicyEngine(program : PolicyProgram)
+    + evaluate(t : FleetTelemetry, grid : FleetDispatchGrid) : List<CommandNode>
+    + apply(t : FleetTelemetry, grid : FleetDispatchGrid) : void
+  }
+  class PolicyContext {
+    - telemetry : FleetTelemetry
+    - grid : FleetDispatchGrid
+    + metric(m : Metric) : double
+    + getGrid() : FleetDispatchGrid
+  }
+
+  abstract class PolicyNode {
+    - line : int
+    + getLine() : int
+  }
+  class PolicyProgram {
+    - rules : List<RuleNode>
+    + getRules() : List<RuleNode>
+  }
+  class RuleNode {
+    - name : String
+    - condition : ConditionNode
+    - commands : List<CommandNode>
+    + matches(ctx : PolicyContext) : boolean
+  }
+
+  abstract class ConditionNode {
+    {abstract} + evaluate(ctx : PolicyContext) : boolean
+  }
+  class ComparisonCondition {
+    - metric : Metric
+    - op : RelOp
+    - threshold : double
+    + evaluate(ctx : PolicyContext) : boolean
+  }
+  class AndCondition {
+    + evaluate(ctx : PolicyContext) : boolean
+  }
+  class OrCondition {
+    + evaluate(ctx : PolicyContext) : boolean
+  }
+  class NotCondition {
+    + evaluate(ctx : PolicyContext) : boolean
+  }
+
+  abstract class CommandNode {
+    {abstract} + execute(ctx : PolicyContext) : void
+  }
+  class RerouteCommand {
+    - targetZone : String
+    + execute(ctx : PolicyContext) : void
+  }
+  class ChargeCommand {
+    - stationId : String
+    + execute(ctx : PolicyContext) : void
+  }
+  class AlertCommand {
+    - message : String
+    + execute(ctx : PolicyContext) : void
+  }
+
+  class Metric <<enumeration>> {
+    BATTERY_PERCENT
+    LATITUDE
+    LONGITUDE
+    ACTIVE_ORDERS
+  }
+  class RelOp <<enumeration>> {
+    LT
+    LE
+    GT
+    GE
+    EQ
+    NE
+  }
+}
+
+package "com.stace.model / com.stace.adt" {
+  class FleetTelemetry
+  class FleetDispatchGrid
+}
+
+' ---- ANTLR integration (inheritance / realization)
+FleetPolicyLexer --|> Lexer
+FleetPolicyParser --|> Parser
+FleetPolicyVisitor --|> ParseTreeVisitor
+AbstractParseTreeVisitor ..|> ParseTreeVisitor
+FleetPolicyBaseVisitor --|> AbstractParseTreeVisitor
+FleetPolicyBaseVisitor ..|> FleetPolicyVisitor
+FleetPolicyAstVisitor --|> FleetPolicyBaseVisitor : T = PolicyNode
+BaseErrorListener ..|> ANTLRErrorListener
+PolicySyntaxErrorListener --|> BaseErrorListener
+PolicySyntaxException --|> IllegalArgumentException
+FleetPolicyParser "1" *-- "1" ProgramContext
+ProgramContext ..> FleetPolicyVisitor : accept
+Lexer "1" o-- "0..*" ANTLRErrorListener
+Parser "1" o-- "0..*" ANTLRErrorListener
+
+' ---- compiler pipeline (dependencies)
+PolicyCompiler ..> FleetPolicyLexer
+PolicyCompiler ..> FleetPolicyParser
+PolicyCompiler ..> FleetPolicyAstVisitor
+PolicyCompiler ..> PolicySyntaxErrorListener
+PolicySyntaxErrorListener ..> PolicySyntaxException : throws
+FleetPolicyAstVisitor ..> PolicyProgram : builds
+
+' ---- AST hierarchy (generalization)
+PolicyProgram --|> PolicyNode
+RuleNode --|> PolicyNode
+ConditionNode --|> PolicyNode
+CommandNode --|> PolicyNode
+ComparisonCondition --|> ConditionNode
+AndCondition --|> ConditionNode
+OrCondition --|> ConditionNode
+NotCondition --|> ConditionNode
+RerouteCommand --|> CommandNode
+ChargeCommand --|> CommandNode
+AlertCommand --|> CommandNode
+
+' ---- AST structure (composition) - Composite pattern on conditions
+PolicyProgram "1" *-- "1..*" RuleNode
+RuleNode "1" *-- "1" ConditionNode
+RuleNode "1" *-- "1..*" CommandNode
+AndCondition "1" *-- "2" ConditionNode
+OrCondition "1" *-- "2" ConditionNode
+NotCondition "1" *-- "1" ConditionNode
+ComparisonCondition "*" --> "1" Metric
+ComparisonCondition "*" --> "1" RelOp
+
+' ---- runtime
+PolicyEngine "1" o-- "1" PolicyProgram
+PolicyEngine ..> PolicyContext
+PolicyEngine ..> FleetTelemetry
+ConditionNode ..> PolicyContext
+CommandNode ..> PolicyContext
+PolicyContext "1" --> "1" FleetTelemetry
+PolicyContext "1" --> "1" FleetDispatchGrid
+@enduml

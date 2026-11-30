@@ -1,0 +1,43 @@
+@startuml 04-dispatch-sequence
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam dpi 140
+skinparam sequenceMessageAlign center
+actor "Telemetry Source" as Src
+participant "ZoneDispatchWorker" as W
+participant "FleetDispatchGrid" as G
+participant "PolicyEngine" as P
+participant "DispatchStrategy" as S
+participant "RecursiveDetourRouter" as R
+participant "HttpMaptClient" as C
+participant "AiServer (MAPT)" as A
+
+== 1. Telemetry ingestion ==
+Src -> W : ingest(FleetTelemetry)
+W -> G : writeLock.lock(); updateTelemetry(t); unlock()
+== 2. DSL rule check ==
+W -> P : evaluate(t, grid)
+P --> W : List<CommandNode>
+W -> W : execute(commands) (reroute / charge / alert)
+== 3. Dispatch of a PickupRequest ==
+Src -> W : submit(PickupRequest)
+W -> G : readLock.lock(); snapshot; unlock()
+W -> S : decide(grid, request)
+alt RouterDispatchStrategy
+  S -> R : plan(vehicleState, request)
+  R -> R : findDetour(...) [recursive]
+  R --> S : RoutePlan
+else MaptDispatchStrategy
+  S -> C : requestAssignment(MaptRequest)
+  C -> A : POST /dispatch (JSON)
+  A -> A : policy.act(obs) -> MAPT forward()
+  A --> C : assignments (JSON)
+  C --> S : MaptResponse
+end
+S --> W : DispatchDecision
+== 4. Grid update ==
+W -> G : writeLock.lock(); assign(requestId, vehicleId); append DispatchLog; unlock()
+G -> G : checkRep()
+@enduml

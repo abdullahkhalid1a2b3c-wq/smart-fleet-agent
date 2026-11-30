@@ -1,0 +1,154 @@
+@startuml 01-core-entities-adts
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam ArrowFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 30
+skinparam ranksep 55
+skinparam dpi 140
+hide circle
+hide empty members
+
+package "com.stace.model" {
+  class FleetTelemetry <<immutable>> {
+    - final vehicleId : String
+    - final latitude : double
+    - final longitude : double
+    - final batteryPercent : int
+    - final activeOrderIds : List<String>
+    --
+    + FleetTelemetry(vehicleId : String, latitude : double, longitude : double,\n    batteryPercent : int, activeOrderIds : List<String>)
+    + getVehicleId() : String
+    + getLatitude() : double
+    + getLongitude() : double
+    + getBatteryPercent() : int
+    + getActiveOrderIds() : List<String>
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class PickupRequest <<immutable>> {
+    - final requestId : String
+    - final pickupLat : double
+    - final pickupLon : double
+    - final dropoffLat : double
+    - final dropoffLon : double
+    - final priority : int
+    - final createdAt : Instant
+    --
+    + PickupRequest(requestId : String, pickupLat : double, pickupLon : double,\n    dropoffLat : double, dropoffLon : double, priority : int, createdAt : Instant)
+    + getRequestId() : String
+    + getPickupLat() : double
+    + getPickupLon() : double
+    + getDropoffLat() : double
+    + getDropoffLon() : double
+    + getPriority() : int
+    + getCreatedAt() : Instant
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class DispatchLog <<immutable>> {
+    - final logId : String
+    - final vehicleId : String
+    - final action : String
+    - final timestamp : Instant
+    - final metadata : Map<String, String>
+    --
+    + DispatchLog(logId : String, vehicleId : String, action : String,\n    timestamp : Instant, metadata : Map<String, String>)
+    + getLogId() : String
+    + getVehicleId() : String
+    + getAction() : String
+    + getTimestamp() : Instant
+    + getMetadata() : Map<String, String>
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+}
+
+package "com.stace.adt" {
+  class FleetDispatchGrid <<ADT>> {
+    - zoneId : String
+    - vehicles : Map<String, VehicleState>
+    - pending : Map<String, PickupRequest>
+    - auditLog : List<DispatchLog>
+    --
+    + FleetDispatchGrid(zoneId : String)
+    + registerVehicle(t : FleetTelemetry, capacity : int) : void
+    + updateTelemetry(t : FleetTelemetry) : void
+    + submitRequest(r : PickupRequest) : void
+    + assign(requestId : String, vehicleId : String) : void
+    + complete(requestId : String, vehicleId : String) : void
+    + getVehicle(vehicleId : String) : Optional<VehicleState>
+    + availableVehicles() : List<VehicleState>
+    + pendingRequests() : List<PickupRequest>
+    + getAuditLog() : List<DispatchLog>
+    + size() : int
+    - checkRep() : void
+  }
+
+  class VehicleState <<ADT>> {
+    - telemetry : FleetTelemetry
+    - status : VehicleStatus
+    - capacity : int
+    - assignedRequestIds : List<String>
+    --
+    + VehicleState(t : FleetTelemetry, capacity : int)
+    + withTelemetry(t : FleetTelemetry) : void
+    + assign(requestId : String) : void
+    + release(requestId : String) : void
+    + setStatus(s : VehicleStatus) : void
+    + isAvailable() : boolean
+    + load() : int
+    + getTelemetry() : FleetTelemetry
+    + getStatus() : VehicleStatus
+    + getAssignedRequestIds() : List<String>
+    - checkRep() : void
+  }
+
+  class VehicleStatus <<enumeration>> {
+    IDLE
+    EN_ROUTE
+    CHARGING
+    OFFLINE
+  }
+}
+
+FleetTelemetry -[hidden]right- PickupRequest
+PickupRequest -[hidden]right- DispatchLog
+FleetTelemetry -[hidden]down- FleetDispatchGrid
+FleetDispatchGrid "1" *-- "0..*" VehicleState
+FleetDispatchGrid "1" o-- "0..*" PickupRequest : pending
+FleetDispatchGrid "1" *-- "0..*" DispatchLog : auditLog
+FleetDispatchGrid ..> FleetTelemetry
+VehicleState "1" o-- "1" FleetTelemetry
+VehicleState "*" --> "1" VehicleStatus
+
+note bottom of FleetDispatchGrid
+  AF(zoneId, vehicles, pending, auditLog) = the dispatch grid of one city zone: every value in
+  vehicles is a fleet vehicle keyed by its id, pending holds requests not yet assigned to a
+  vehicle, and auditLog is the chronological record of dispatch events.
+  RI: no field is null and no key or value is null; every key equals its value's id;
+  a request id is never pending and assigned at the same time; every assigned request id
+  appears in exactly one VehicleState; no vehicle load exceeds its capacity.
+  Representation exposure: getters return unmodifiable copies; checkRep() runs after every mutator.
+end note
+
+note bottom of VehicleState
+  AF(telemetry, status, capacity, assignedRequestIds) = one vehicle whose latest reading is
+  telemetry, whose operating mode is status, which can carry at most capacity orders,
+  and which currently carries the orders in assignedRequestIds.
+  RI: telemetry and status are non-null; capacity > 0; 0 <= assignedRequestIds.size() <= capacity;
+  no duplicate or blank ids; status == OFFLINE or CHARGING implies assignedRequestIds is
+  empty; checkRep() runs after every mutator.
+end note
+
+@enduml
