@@ -1,40 +1,53 @@
 package com.stace.concurrency;
 
+import com.stace.adt.FleetDispatchGrid;
 import com.stace.adt.VehicleState;
+import com.stace.app.MaptAiClient;
+import com.stace.app.MaptAiClient.AiDispatchDecision;
+import com.stace.dsl.DispatchAction;
+import com.stace.dsl.PolicyEvaluator;
+import com.stace.dsl.PolicyRule;
+import com.stace.model.DispatchLog;
 import com.stace.model.FleetTelemetry;
 import com.stace.model.PickupRequest;
+import com.stace.routing.CityRoadGraph;
+
+import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Queue;
+import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.ReentrantLock;
 
 /**
- * Worker that serves one city zone. Other threads talk to it only by <em>message passing</em>:
- * they put immutable {@link PickupRequest} and {@link FleetTelemetry} objects into its inbox, and the
- * worker thread processes them one at a time. The worker shares state with other workers only
- * through the {@link ConcurrentFleetRepository}.
+ * Worker that serves one city zone (via {@link ConcurrentFleetRepository} and
+ * {@link DispatchStrategy}) or processes {@link DispatchTask}s from a shared
+ * {@link BlockingQueue} for {@link ConcurrentDispatchEngine}.
  *
- * <p><b>Dispatch protocol (snapshot - decide - validate-and-commit):</b>
- * <ol>
- *   <li>take a snapshot of the vehicles in this zone (short read-lock section);</li>
- *   <li>ask the {@link DispatchStrategy} for a vehicle <b>with no lock held</b> (the strategy may
- *       call the Python MAPT server over HTTP);</li>
- *   <li>commit with {@link ConcurrentFleetRepository#commitDispatch(String, String)}, which
- *       re-checks "still pending" and "vehicle still has room" atomically;</li>
- *   <li>if the commit lost a race, retry with a fresh snapshot, at most
- *       {@value #MAX_DISPATCH_ATTEMPTS} times (so the loop always terminates).</li>
- * </ol>
+ * <p>In zone-actor mode, other threads talk to it only by <em>message passing</em>:
+ * they put immutable {@link PickupRequest} and {@link FleetTelemetry} objects into its inbox, and
+ * the worker thread processes them one at a time via snapshot-decide-validate-and-commit
+ * (retrying at most {@value #MAX_DISPATCH_ATTEMPTS} times on race loss).
  *
- * <p>The worker never holds two locks at once and never holds a lock while waiting on its inbox or
- * running the strategy; see {@code docs/CONCURRENCY_PROOF.md}.
+ * <p>In {@link ConcurrentDispatchEngine} mode, workers drain {@link DispatchTask}s from a shared
+ * {@link BlockingQueue}, evaluate {@link PolicyRule}s, query {@link MaptAiClient} (with
+ * {@link com.stace.routing.RecursiveDetourRouter} fallback), update {@link FleetDispatchGrid} under
+ * {@code gridLock}, and record immutable {@link DispatchLog} entries.
  *
- * <p><b>Thread-confinement:</b> the inbox is a {@link BlockingQueue}; counters are atomics;
- * {@code accepting} is guarded by {@code enqueueLock}; everything else is immutable or local to the
- * worker thread.
+ * <p><b>Thread-Safety &amp; Confinement:</b> the inbox/taskQueue are {@link BlockingQueue}s;
+ * counters are atomics; {@code accepting} is guarded by {@code enqueueLock}; mutable
+ * {@link FleetDispatchGrid} access is guarded by {@code gridLock} or
+ * {@link ConcurrentFleetRepository}; everything else is immutable or local to the worker thread.
+ * See {@code docs/CONCURRENCY_PROOF.md}.
  */
 public final class ZoneDispatchWorker implements Runnable {
 
@@ -43,19 +56,32 @@ public final class ZoneDispatchWorker implements Runnable {
 
     private static final Object STOP = new Object();
 
+    // ---- Zone-actor mode fields (develop) ----
     private final String zoneId;
     private final ConcurrentFleetRepository repository;
     private final DispatchStrategy strategy;
-
-    private final BlockingQueue<Object> inbox = new LinkedBlockingQueue<>();
+    private final BlockingQueue<Object> inbox;
     private final Object enqueueLock = new Object();
     private boolean accepting = true;                 // guarded by enqueueLock
     private final CountDownLatch terminated = new CountDownLatch(1);
-
     private final AtomicLong dispatched = new AtomicLong();
     private final AtomicLong deferred = new AtomicLong();
     private final AtomicLong rejected = new AtomicLong();
     private final AtomicReference<Throwable> lastFailure = new AtomicReference<>();
+
+    // ---- ConcurrentDispatchEngine mode fields (Phase 3) ----
+    private final boolean engineMode;
+    private final BlockingQueue<DispatchTask> taskQueue;
+    private final FleetDispatchGrid grid;
+    private final ReentrantLock gridLock;
+    private final CityRoadGraph roadGraph;
+    private final List<PolicyRule> policyRules;
+    private final PolicyEvaluator policyEvaluator;
+    private final MaptAiClient aiClient;
+    private final List<DispatchLog> logStore;
+    private final Queue<Throwable> errorStore;
+    private final AtomicBoolean running;
+    private final Runnable completionCallback;
 
     /**
      * Creates a worker for one zone. Run it with {@code executor.execute(worker)}.
@@ -72,9 +98,58 @@ public final class ZoneDispatchWorker implements Runnable {
         if (zoneId == null || zoneId.isBlank() || repository == null || strategy == null) {
             throw new IllegalArgumentException("zoneId must be non-blank; repository and strategy non-null.");
         }
+        this.engineMode = false;
         this.zoneId = zoneId;
         this.repository = repository;
         this.strategy = strategy;
+        this.inbox = new LinkedBlockingQueue<>();
+
+        this.taskQueue = null;
+        this.grid = null;
+        this.gridLock = null;
+        this.roadGraph = null;
+        this.policyRules = null;
+        this.policyEvaluator = null;
+        this.aiClient = null;
+        this.logStore = null;
+        this.errorStore = null;
+        this.running = null;
+        this.completionCallback = null;
+    }
+
+    /**
+     * Constructs a ZoneDispatchWorker bound to {@link ConcurrentDispatchEngine}'s shared
+     * coordination primitives.
+     */
+    public ZoneDispatchWorker(
+            BlockingQueue<DispatchTask> taskQueue,
+            FleetDispatchGrid grid,
+            ReentrantLock gridLock,
+            CityRoadGraph roadGraph,
+            List<PolicyRule> policyRules,
+            PolicyEvaluator policyEvaluator,
+            MaptAiClient aiClient,
+            List<DispatchLog> logStore,
+            Queue<Throwable> errorStore,
+            AtomicBoolean running,
+            Runnable completionCallback) {
+        this.engineMode = true;
+        this.taskQueue = taskQueue;
+        this.grid = grid;
+        this.gridLock = gridLock;
+        this.roadGraph = roadGraph;
+        this.policyRules = policyRules;
+        this.policyEvaluator = policyEvaluator;
+        this.aiClient = aiClient;
+        this.logStore = logStore;
+        this.errorStore = errorStore;
+        this.running = running;
+        this.completionCallback = completionCallback;
+
+        this.zoneId = null;
+        this.repository = null;
+        this.strategy = null;
+        this.inbox = null;
     }
 
     /**
@@ -114,6 +189,9 @@ public final class ZoneDispatchWorker implements Runnable {
      * calls throw {@link IllegalStateException}.
      */
     public void shutdown() {
+        if (engineMode) {
+            return;
+        }
         synchronized (enqueueLock) {
             if (accepting) {
                 accepting = false;
@@ -137,14 +215,14 @@ public final class ZoneDispatchWorker implements Runnable {
     }
 
     /**
-     * Message loop: takes messages until the stop marker is reached. A failing message is counted
-     * and recorded but never kills the loop.
-     *
-     * <p><b>Preconditions:</b> called at most once, by one thread.
-     * <b>Postconditions:</b> on return, every message enqueued before {@link #shutdown()} was handled.
+     * Message/task loop. A failing message is counted and recorded without killing the loop.
      */
     @Override
     public void run() {
+        if (engineMode) {
+            runEngineLoop();
+            return;
+        }
         try {
             while (true) {
                 Object message = inbox.take();          // no lock of ours is held while waiting
@@ -165,10 +243,119 @@ public final class ZoneDispatchWorker implements Runnable {
         }
     }
 
+    private void runEngineLoop() {
+        try {
+            while (running.get() || !taskQueue.isEmpty()) {
+                DispatchTask task;
+                try {
+                    task = taskQueue.poll(50, TimeUnit.MILLISECONDS);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+                if (task == null) {
+                    continue;
+                }
+                try {
+                    processTask(task);
+                } catch (Throwable t) {
+                    errorStore.add(t);
+                } finally {
+                    completionCallback.run();
+                }
+            }
+        } finally {
+            terminated.countDown();
+        }
+    }
+
+    private void processTask(DispatchTask task) {
+        FleetTelemetry telemetry = task.getTelemetry();
+        PickupRequest request = task.getRequest();
+
+        // 1. Evaluate immutable DSL policy rules (pure, thread-safe)
+        Optional<DispatchAction> dslMatch = policyEvaluator.evaluateFirst(policyRules, telemetry, request);
+
+        // 2. Query MAPT FastAPI bridge (with RecursiveDetourRouter local fallback)
+        AiDispatchDecision aiDecision = aiClient.requestDispatch(telemetry, request, roadGraph);
+
+        String finalAction = dslMatch.map(DispatchAction::getTarget)
+                .orElse(aiDecision.getRecommendedAction());
+        String targetZone = aiDecision.getAssignedZone();
+
+        // 3. Synchronize mutable FleetDispatchGrid updates under gridLock
+        String gridStatus;
+        gridLock.lock();
+        try {
+            String vehicleId = telemetry.getVehicleId();
+            if (grid.hasVehicle(vehicleId)) {
+                if (grid.hasZone(targetZone)) {
+                    grid.moveVehicle(vehicleId, targetZone);
+                }
+                boolean alreadyKnown = isRequestKnown(request.getRequestId());
+                if (!alreadyKnown) {
+                    grid.submitRequest(request);
+                }
+                Optional<VehicleState> vehicleOpt = grid.getVehicle(vehicleId);
+                if (vehicleOpt.isPresent()
+                        && vehicleOpt.get().getAssignedRequestIds().size() < vehicleOpt.get().getMaxCapacity()
+                        && isRequestPending(request.getRequestId())) {
+                    grid.dispatchRequest(request.getRequestId(), vehicleId);
+                    gridStatus = "DISPATCHED";
+                } else {
+                    gridStatus = "QUEUED";
+                }
+            } else {
+                gridStatus = "UNREGISTERED_VEHICLE";
+            }
+        } finally {
+            gridLock.unlock();
+        }
+
+        // 4. Record immutable DispatchLog into thread-safe log store
+        Map<String, String> metadata = new HashMap<>();
+        metadata.put("requestId", request.getRequestId());
+        metadata.put("zone", targetZone);
+        metadata.put("source", aiDecision.getSource());
+        metadata.put("dslRule", dslMatch.map(DispatchAction::getTarget).orElse("NONE"));
+        metadata.put("gridStatus", gridStatus);
+        metadata.put("workerThread", Thread.currentThread().getName());
+
+        DispatchLog log = new DispatchLog(
+                "LOG-" + UUID.randomUUID(),
+                telemetry.getVehicleId(),
+                finalAction,
+                Instant.now(),
+                metadata
+        );
+        logStore.add(log);
+    }
+
+    private boolean isRequestPending(String requestId) {
+        for (PickupRequest pending : grid.getPendingRequests()) {
+            if (pending.getRequestId().equals(requestId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isRequestKnown(String requestId) {
+        if (isRequestPending(requestId)) {
+            return true;
+        }
+        for (VehicleState vehicle : grid.getVehicles()) {
+            if (vehicle.isAssigned(requestId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Returns the zone served by this worker.
      *
-     * <p><b>Preconditions:</b> none. <b>Postconditions:</b> non-blank.
+     * <p><b>Preconditions:</b> none. <b>Postconditions:</b> non-blank in zone-actor mode.
      *
      * @return the zone ID
      */
@@ -221,6 +408,9 @@ public final class ZoneDispatchWorker implements Runnable {
     }
 
     private void enqueue(Object message) {
+        if (engineMode) {
+            throw new IllegalStateException("enqueue is only supported in zone-actor mode.");
+        }
         if (message == null) {
             throw new IllegalArgumentException("message must not be null.");
         }
