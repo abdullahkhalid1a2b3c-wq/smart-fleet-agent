@@ -188,7 +188,7 @@ python train_mvdpdp.py --algorithm mapt --env_config_path envs/mvdpdp/env_dhrd.y
 
 ## Contributors & Acknowledgements
 
-* **Contributors:** [@abdullahkhalid1a2b3c-wq](https://github.com/abdullahkhalid1a2b3c-wq), [@Man2006-tech](https://github.com/Man2006-tech), @MZunurainTahir
+* **Contributors:** [@abdullahkhalid1a2b3c-wq](https://github.com/abdullahkhalid1a2b3c-wq), [@Man2006-tech](https://github.com/Man2006-tech), @MZunurainTahir(https://github.com/MZunurainTahir)
 * **Acknowledgements:** Built upon [MAT](https://github.com/PKU-MARL/Multi-Agent-Transformer) and the Multi-Agent Pointer Transformer (`MAPT`) framework for `MVDPDPSR` with the [DHRD](https://github.com/deliveryhero/dh-reco-dataset?tab=readme-ov-file) dataset option.
 
 ```
