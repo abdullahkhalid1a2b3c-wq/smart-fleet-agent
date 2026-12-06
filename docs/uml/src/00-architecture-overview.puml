@@ -1,0 +1,62 @@
+@startuml 00-architecture-overview
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam ArrowFontSize 11
+skinparam packageStyle rectangle
+skinparam dpi 140
+hide circle
+hide empty members
+package "com.stace.model" {
+  class FleetTelemetry
+  class PickupRequest
+  class DispatchLog
+}
+package "com.stace.adt" {
+  class FleetDispatchGrid
+  class VehicleState
+}
+package "com.stace.dsl" {
+  class PolicyCompiler
+  class PolicyEngine
+  class PolicyProgram
+}
+package "com.stace.routing" {
+  class DispatchStrategy <<interface>>
+  class RouterDispatchStrategy
+  class RecursiveDetourRouter
+}
+package "com.stace.bridge" {
+  class MaptDispatchStrategy
+  class HttpMaptClient
+}
+package "com.stace.concurrency" {
+  class ZoneDispatchCoordinator
+  class ZoneDispatchWorker
+}
+package "MAPT (Python)" {
+  class AiServer
+  class MultiAgentPointerTransformer
+}
+
+ZoneDispatchCoordinator "1" *-- "1..*" ZoneDispatchWorker
+ZoneDispatchWorker "*" --> "1" FleetDispatchGrid
+ZoneDispatchWorker "*" --> "1" DispatchStrategy
+ZoneDispatchWorker "*" --> "1" PolicyEngine
+RouterDispatchStrategy ..|> DispatchStrategy
+MaptDispatchStrategy ..|> DispatchStrategy
+RouterDispatchStrategy "1" --> "1" RecursiveDetourRouter
+MaptDispatchStrategy "1" --> "1" HttpMaptClient
+HttpMaptClient ..> AiServer : HTTP / JSON
+AiServer "1" *-- "1" MultiAgentPointerTransformer
+PolicyCompiler ..> PolicyProgram
+PolicyEngine "1" o-- "1" PolicyProgram
+FleetDispatchGrid "1" *-- "0..*" VehicleState
+FleetDispatchGrid "1" o-- "0..*" PickupRequest
+FleetDispatchGrid "1" *-- "0..*" DispatchLog
+VehicleState "1" o-- "1" FleetTelemetry
+PolicyEngine ..> FleetTelemetry
+@enduml

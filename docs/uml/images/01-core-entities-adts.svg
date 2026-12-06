@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1400px" preserveAspectRatio="none" style="width:3345px;height:1400px;" version="1.1" viewBox="0 0 3345 1400" width="3345.4167px" zoomAndPan="magnify"><defs/><g><!--MD5=[719a2bd4f9dd0a777d01aad5494cd451]
+cluster com.stace.model--><rect fill="#FFFFFF" height="554.1667" style="stroke: #000000; stroke-width: 2.1875;" width="1869.5833" x="589.1667" y="587.7083"/><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="147.2917" x="1450.3125" y="607.5781">com.stace.model</text><!--MD5=[5b0504308f7149f516856566016d9ff8]
+cluster com.stace.adt--><rect fill="#FFFFFF" height="1348.9583" style="stroke: #000000; stroke-width: 2.1875;" width="522.0833" x="32.0833" y="35"/><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="122.5" x="231.875" y="54.8698">com.stace.adt</text><!--MD5=[42704d1c2ea1f20983857826efc67f9c]
+class FleetTelemetry--><rect fill="#F8F8F8" height="397.88" id="FleetTelemetry" style="stroke: #383838; stroke-width: 2.1875;" width="595" x="612.5" y="678.125"/><text fill="#000000" font-family="Arial" font-size="17.5" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="107.9167" x="856.0417" y="702.3698">«immutable»</text><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="126.875" x="846.5625" y="723.5441">FleetTelemetry</text><line style="stroke: #383838; stroke-width: 2.1875;" x1="613.9583" x2="1206.0417" y1="735.057" y2="735.057"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="185.2083" x="621.25" y="757.8434">-final vehicleId : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="177.9167" x="621.25" y="779.0177">-final latitude : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="192.5" x="621.25" y="800.1921">-final longitude : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="207.0833" x="621.25" y="821.3664">-final batteryPercent : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="285.8333" x="621.25" y="842.5407">-final activeOrderIds : List&lt;String&gt;</text><line style="stroke: #383838; stroke-width: 1.4583333333333333;" x1="613.9583" x2="1206.0417" y1="852.5952" y2="852.5952"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="577.5" x="621.25" y="875.3817">+FleetTelemetry(vehicleId : String, latitude : double, longitude : double,</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="411.25" x="638.75" y="896.556">batteryPercent : int, activeOrderIds : List&lt;String&gt;)</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="188.125" x="621.25" y="917.7303">+getVehicleId() : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="185.2083" x="621.25" y="938.9046">+getLatitude() : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="199.7917" x="621.25" y="960.0789">+getLongitude() : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="210" x="621.25" y="981.2533">+getBatteryPercent() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="288.75" x="621.25" y="1002.4276">+getActiveOrderIds() : List&lt;String&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="233.3333" x="621.25" y="1023.6019">+equals(o : Object) : boolean</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="140" x="621.25" y="1044.7762">+hashCode() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="151.6667" x="621.25" y="1065.9505">+toString() : String</text><!--MD5=[84b4edb930903735db73132da3f3c4c8]
+class PickupRequest--><rect fill="#F8F8F8" height="482.5773" id="PickupRequest" style="stroke: #383838; stroke-width: 2.1875;" width="625.625" x="1251.9792" y="635.8333"/><text fill="#000000" font-family="Arial" font-size="17.5" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="107.9167" x="1510.8333" y="660.0781">«immutable»</text><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="128.3333" x="1500.625" y="681.2524">PickupRequest</text><line style="stroke: #383838; stroke-width: 2.1875;" x1="1253.4375" x2="1876.1458" y1="692.7653" y2="692.7653"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="188.125" x="1260.7292" y="715.5518">-final requestId : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="198.3333" x="1260.7292" y="736.7261">-final pickupLat : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="202.7083" x="1260.7292" y="757.9004">-final pickupLon : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="202.7083" x="1260.7292" y="779.0747">-final dropoffLat : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="207.0833" x="1260.7292" y="800.249">-final dropoffLon : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="141.4583" x="1260.7292" y="821.4233">-final priority : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="198.3333" x="1260.7292" y="842.5977">-final createdAt : Instant</text><line style="stroke: #383838; stroke-width: 1.4583333333333333;" x1="1253.4375" x2="1876.1458" y1="852.6522" y2="852.6522"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="608.125" x="1260.7292" y="875.4386">+PickupRequest(requestId : String, pickupLat : double, pickupLon : double,</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="589.1667" x="1278.2292" y="896.613">dropoffLat : double, dropoffLon : double, priority : int, createdAt : Instant)</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="193.9583" x="1260.7292" y="917.7873">+getRequestId() : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="201.25" x="1260.7292" y="938.9616">+getPickupLat() : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="205.625" x="1260.7292" y="960.1359">+getPickupLon() : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="207.0833" x="1260.7292" y="981.3102">+getDropoffLat() : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="211.4583" x="1260.7292" y="1002.4845">+getDropoffLon() : double</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="144.375" x="1260.7292" y="1023.6589">+getPriority() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="202.7083" x="1260.7292" y="1044.8332">+getCreatedAt() : Instant</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="233.3333" x="1260.7292" y="1066.0075">+equals(o : Object) : boolean</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="140" x="1260.7292" y="1087.1818">+hashCode() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="151.6667" x="1260.7292" y="1108.3561">+toString() : String</text><!--MD5=[39b40a5d6832173101a6e84f99d32fbc]
+class DispatchLog--><rect fill="#F8F8F8" height="397.88" id="DispatchLog" style="stroke: #383838; stroke-width: 2.1875;" width="513.3333" x="1922.0833" y="678.125"/><text fill="#000000" font-family="Arial" font-size="17.5" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="107.9167" x="2124.7917" y="702.3698">«immutable»</text><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="107.9167" x="2124.7917" y="723.5441">DispatchLog</text><line style="stroke: #383838; stroke-width: 2.1875;" x1="1923.5417" x2="2433.9583" y1="735.057" y2="735.057"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="150.2083" x="1930.8333" y="757.8434">-final logId : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="185.2083" x="1930.8333" y="779.0177">-final vehicleId : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="161.875" x="1930.8333" y="800.1921">-final action : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="204.1667" x="1930.8333" y="821.3664">-final timestamp : Instant</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="307.7083" x="1930.8333" y="842.5407">-final metadata : Map&lt;String, String&gt;</text><line style="stroke: #383838; stroke-width: 1.4583333333333333;" x1="1923.5417" x2="2433.9583" y1="852.5952" y2="852.5952"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="495.8333" x="1930.8333" y="875.3817">+DispatchLog(logId : String, vehicleId : String, action : String,</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="430.2083" x="1948.3333" y="896.556">timestamp : Instant, metadata : Map&lt;String, String&gt;)</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="157.5" x="1930.8333" y="917.7303">+getLogId() : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="188.125" x="1930.8333" y="938.9046">+getVehicleId() : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="164.7917" x="1930.8333" y="960.0789">+getAction() : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="211.4583" x="1930.8333" y="981.2533">+getTimestamp() : Instant</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="309.1667" x="1930.8333" y="1002.4276">+getMetadata() : Map&lt;String, String&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="233.3333" x="1930.8333" y="1023.6019">+equals(o : Object) : boolean</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="140" x="1930.8333" y="1044.7762">+hashCode() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="151.6667" x="1930.8333" y="1065.9505">+toString() : String</text><!--MD5=[e28e7b2b9353f0c218a0ed4c0d1a9f4a]
+class FleetDispatchGrid--><rect fill="#F8F8F8" height="419.0544" id="FleetDispatchGrid" style="stroke: #383838; stroke-width: 2.1875;" width="475.4167" x="55.4167" y="83.125"/><text fill="#000000" font-family="Arial" font-size="17.5" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="56.875" x="264.6875" y="107.3698">«ADT»</text><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="153.125" x="216.5625" y="128.5441">FleetDispatchGrid</text><line style="stroke: #383838; stroke-width: 2.1875;" x1="56.875" x2="529.375" y1="140.057" y2="140.057"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="126.875" x="64.1667" y="162.8434">-zoneId : String</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="313.5417" x="64.1667" y="184.0177">-vehicles : Map&lt;String, VehicleState&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="329.5833" x="64.1667" y="205.1921">-pending : Map&lt;String, PickupRequest&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="249.375" x="64.1667" y="226.3664">-auditLog : List&lt;DispatchLog&gt;</text><line style="stroke: #383838; stroke-width: 1.4583333333333333;" x1="56.875" x2="529.375" y1="236.4209" y2="236.4209"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="290.2083" x="64.1667" y="259.2074">+FleetDispatchGrid(zoneId : String)</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="456.4583" x="64.1667" y="280.3817">+registerVehicle(t : FleetTelemetry, capacity : int) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="360.2083" x="64.1667" y="301.556">+updateTelemetry(t : FleetTelemetry) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="338.3333" x="64.1667" y="322.7303">+submitRequest(r : PickupRequest) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="409.7917" x="64.1667" y="343.9046">+assign(requestId : String, vehicleId : String) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="434.5833" x="64.1667" y="365.0789">+complete(requestId : String, vehicleId : String) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="457.9167" x="64.1667" y="386.2533">+getVehicle(vehicleId : String) : Optional&lt;VehicleState&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="338.3333" x="64.1667" y="407.4276">+availableVehicles() : List&lt;VehicleState&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="354.375" x="64.1667" y="428.6019">+pendingRequests() : List&lt;PickupRequest&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="291.6667" x="64.1667" y="449.7762">+getAuditLog() : List&lt;DispatchLog&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="90.4167" x="64.1667" y="470.9505">+size() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="151.6667" x="64.1667" y="492.1248">-checkRep() : void</text><!--MD5=[207480c68836bdc00a20c8f267df5562]
+class VehicleState--><rect fill="#F8F8F8" height="397.88" id="VehicleState" style="stroke: #383838; stroke-width: 2.1875;" width="405.4167" x="119.5833" y="678.125"/><text fill="#000000" font-family="Arial" font-size="17.5" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="56.875" x="293.8542" y="702.3698">«ADT»</text><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="106.4583" x="269.0625" y="723.5441">VehicleState</text><line style="stroke: #383838; stroke-width: 2.1875;" x1="121.0417" x2="523.5417" y1="735.057" y2="735.057"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="228.9583" x="128.3333" y="757.8434">-telemetry : FleetTelemetry</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="185.2083" x="128.3333" y="779.0177">-status : VehicleStatus</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="113.75" x="128.3333" y="800.1921">-capacity : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="287.2917" x="128.3333" y="821.3664">-assignedRequestIds : List&lt;String&gt;</text><line style="stroke: #383838; stroke-width: 1.4583333333333333;" x1="121.0417" x2="523.5417" y1="831.4209" y2="831.4209"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="387.9167" x="128.3333" y="854.2074">+VehicleState(t : FleetTelemetry, capacity : int)</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="338.3333" x="128.3333" y="875.3817">+withTelemetry(t : FleetTelemetry) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="263.9583" x="128.3333" y="896.556">+assign(requestId : String) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="272.7083" x="128.3333" y="917.7303">+release(requestId : String) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="284.375" x="128.3333" y="938.9046">+setStatus(s : VehicleStatus) : void</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="191.0417" x="128.3333" y="960.0789">+isAvailable() : boolean</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="91.875" x="128.3333" y="981.2533">+load() : int</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="275.625" x="128.3333" y="1002.4276">+getTelemetry() : FleetTelemetry</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="228.9583" x="128.3333" y="1023.6019">+getStatus() : VehicleStatus</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="329.5833" x="128.3333" y="1044.7762">+getAssignedRequestIds() : List&lt;String&gt;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="151.6667" x="128.3333" y="1065.9505">-checkRep() : void</text><!--MD5=[cd3e13945476dc571678e5b417f01b5b]
+class VehicleStatus--><rect fill="#F8F8F8" height="153.2959" id="VehicleStatus" style="stroke: #383838; stroke-width: 2.1875;" width="128.3333" x="258.125" y="1207.5"/><text fill="#000000" font-family="Arial" font-size="17.5" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="125.4167" x="259.5833" y="1231.7448">«enumeration»</text><text fill="#000000" font-family="Arial" font-size="17.5" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="116.6667" x="263.9583" y="1252.9191">VehicleStatus</text><line style="stroke: #383838; stroke-width: 2.1875;" x1="259.5833" x2="385" y1="1264.432" y2="1264.432"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="37.9167" x="266.875" y="1287.2184">IDLE</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="90.4167" x="266.875" y="1308.3927">EN_ROUTE</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="93.3333" x="266.875" y="1329.5671">CHARGING</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="71.4583" x="266.875" y="1350.7414">OFFLINE</text><path d="M2482.0833,795.5208 L2482.0833,958.3244 L3327.9167,958.3244 L3327.9167,810.1042 L3313.3333,795.5208 L2482.0833,795.5208 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><path d="M3313.3333,795.5208 L3313.3333,810.1042 L3327.9167,810.1042 L3313.3333,795.5208 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="739.375" x="2490.8333" y="819.7656">AF(zoneId, vehicles, pending, auditLog) = the dispatch grid of one city zone: every value in</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="700" x="2490.8333" y="840.9399">vehicles is a fleet vehicle keyed by its id, pending holds requests not yet assigned to a</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="558.5417" x="2490.8333" y="862.1143">vehicle, and auditLog is the chronological record of dispatch events.</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="616.875" x="2490.8333" y="883.2886">RI: no field is null and no key or value is null; every key equals its value's id;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="711.6667" x="2490.8333" y="904.4629">a request id is never pending and assigned at the same time; every assigned request id</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="608.125" x="2490.8333" y="925.6372">appears in exactly one VehicleState; no vehicle load exceeds its capacity.</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="815.2083" x="2490.8333" y="946.8115">Representation exposure: getters return unmodifiable copies; checkRep() runs after every mutator.</text><path d="M577.5,1213.3333 L577.5,1354.9626 L1397.0833,1354.9626 L1397.0833,1227.9167 L1382.5,1213.3333 L577.5,1213.3333 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><path d="M1382.5,1213.3333 L1382.5,1227.9167 L1397.0833,1227.9167 L1382.5,1213.3333 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="732.0833" x="586.25" y="1237.5781">AF(telemetry, status, capacity, assignedRequestIds) = one vehicle whose latest reading is</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="695.625" x="586.25" y="1258.7524">telemetry, whose operating mode is status, which can carry at most capacity orders,</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="507.5" x="586.25" y="1279.9268">and which currently carries the orders in assignedRequestIds.</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="788.9583" x="586.25" y="1301.1011">RI: telemetry and status are non-null; capacity &gt; 0; 0 &lt;= assignedRequestIds.size() &lt;= capacity;</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="730.625" x="586.25" y="1322.2754">no duplicate or blank ids; status == OFFLINE or CHARGING implies assignedRequestIds is</text><text fill="#000000" font-family="Arial" font-size="17.5" lengthAdjust="spacingAndGlyphs" textLength="368.9583" x="586.25" y="1343.4497">empty; checkRep() runs after every mutator.</text><!--MD5=[3f716fcf5f61f9b481f9084e1908b0e5]
+link FleetTelemetry to PickupRequest--><!--MD5=[4ad0cca00a7d848af59f793e43765cb0]
+link PickupRequest to DispatchLog--><!--MD5=[4968ec98d703128085ac0f5967b71be3]
+link FleetTelemetry to FleetDispatchGrid--><!--MD5=[0af14bd9cf835623c40a131c90125725]
+link FleetDispatchGrid to FleetTelemetry--><path d="M530.8479,482.5333 C553.875,502.3667 576.5813,522.5792 597.9167,542.5 C641.4771,583.1729 686.3646,628.7167 728.0583,672.7292 " fill="none" id="FleetDispatchGrid-&gt;FleetTelemetry" style="stroke: #383838; stroke-width: 1.4583333333333333; stroke-dasharray: 7.0,7.0;"/><polygon fill="#383838" points="733.1333,678.0958,728.3311,664.5595,728.1145,672.8063,719.8678,672.5897,733.1333,678.0958" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><!--MD5=[d35ea151ee9f064b801f27cc246f89bf]
+reverse link FleetDispatchGrid to VehicleState--><path d="M304.5,520.8146 C307.0958,572.6146 309.8375,627.2583 312.3604,677.7313 " fill="none" id="FleetDispatchGrid&lt;-VehicleState" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><polygon fill="#383838" points="303.5521,501.8708,298.1585,510.8986,304.4174,519.3494,309.8109,510.3217,303.5521,501.8708" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="5.8333" x="298.1295" y="529.3836">1</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="27.7083" x="283.3513" y="662.9062">0..*</text><!--MD5=[b3cbbfcc92eab2650593b3325896ff9f]
+reverse link FleetDispatchGrid to PickupRequest--><path d="M549.6021,339.5729 C744.8146,381.675 1015.4521,456.1083 1229.375,576.0417 C1260.0292,593.2208 1290.2604,613.6229 1319.2958,635.5854 " fill="none" id="FleetDispatchGrid&lt;-PickupRequest" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><polygon fill="#FFFFFF" points="530.95,335.6063,538.2974,343.13,548.0683,339.2415,540.7209,331.7178,530.95,335.6063" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="64.1667" x="1207.5" y="559.4987">pending</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="5.8333" x="542.6109" y="333.8207">1</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="27.7083" x="1279.0252" y="620.0198">0..*</text><!--MD5=[e5dd584ab6ca4b4c6a32a789a3892baa]
+reverse link FleetDispatchGrid to DispatchLog--><path d="M549.9229,318.8646 C942.7542,360.4562 1671.4833,451.7188 1900.2083,576.0417 C1947.6333,601.825 1991.4562,638.7063 2029.6208,677.8333 " fill="none" id="FleetDispatchGrid&lt;-DispatchLog" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><polygon fill="#383838" points="530.8917,316.8521,538.9849,323.567,548.296,318.6791,540.2028,311.9641,530.8917,316.8521" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="68.5417" x="1857.9167" y="559.4987">auditLog</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="5.8333" x="542.5498" y="314.1581">1</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="27.7083" x="1992.49" y="662.3623">0..*</text><!--MD5=[62984e11c639591a0e511b583da0cfa9]
+reverse link VehicleState to FleetTelemetry--><path d="M544.4396,877.1875 C567.0292,877.1875 589.6188,877.1875 612.2083,877.1875 " fill="none" id="VehicleState&lt;-FleetTelemetry" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><polygon fill="#FFFFFF" points="525.4667,877.1875,534.2167,883.0208,542.9667,877.1875,534.2167,871.3542,525.4667,877.1875" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="5.8333" x="536.7373" y="873.2702">1</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="5.8333" x="594.6286" y="873.4129">1</text><!--MD5=[5c510fc11d7692228a201d285e5da36c]
+link VehicleState to VehicleStatus--><path d="M322.2917,1076.4833 C322.2917,1119.9708 322.2917,1163.7063 322.2917,1199.6396 " fill="none" id="VehicleState-&gt;VehicleStatus" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><polygon fill="#383838" points="322.2917,1207.1792,328.125,1194.0542,322.2917,1199.8875,316.4583,1194.0542,322.2917,1207.1792" style="stroke: #383838; stroke-width: 1.4583333333333333;"/><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="8.75" x="313.3024" y="1103.4601">*</text><text fill="#000000" font-family="Arial" font-size="16.0417" lengthAdjust="spacingAndGlyphs" textLength="5.8333" x="316.0664" y="1192.1751">1</text><!--MD5=[7012b51e3a756005b839408b14cf95f4]
+link FleetDispatchGrid to GMN60--><path d="M531.1833,311.1208 C1017.4792,348.6146 2108.4146,444.8063 2457.2917,576.0417 C2592.3333,626.8354 2727.1854,725.2146 2813.0375,795.4042 " fill="none" id="FleetDispatchGrid-GMN60" style="stroke: #383838; stroke-width: 1.4583333333333333; stroke-dasharray: 7.0,7.0;"/><!--MD5=[4e80c694a3eb1a50e42a82281b75ca06]
+link VehicleState to GMN63--><path d="M491.6625,1076.425 C522.4771,1105.0083 555.9313,1131.9875 590.625,1153.5417 C628.6146,1177.1375 671.3438,1196.8688 714.3354,1213.2167 " fill="none" id="VehicleState-GMN63" style="stroke: #383838; stroke-width: 1.4583333333333333; stroke-dasharray: 7.0,7.0;"/><!--MD5=[61b77203cc4418b50877028ad0f2f592]
+@startuml 01-core-entities-adts
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam ArrowFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 30
+skinparam ranksep 55
+skinparam dpi 140
+hide circle
+hide empty members
+
+package "com.stace.model" {
+  class FleetTelemetry <<immutable>> {
+    - final vehicleId : String
+    - final latitude : double
+    - final longitude : double
+    - final batteryPercent : int
+    - final activeOrderIds : List<String>
+    - -
+    + FleetTelemetry(vehicleId : String, latitude : double, longitude : double,\n    batteryPercent : int, activeOrderIds : List<String>)
+    + getVehicleId() : String
+    + getLatitude() : double
+    + getLongitude() : double
+    + getBatteryPercent() : int
+    + getActiveOrderIds() : List<String>
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class PickupRequest <<immutable>> {
+    - final requestId : String
+    - final pickupLat : double
+    - final pickupLon : double
+    - final dropoffLat : double
+    - final dropoffLon : double
+    - final priority : int
+    - final createdAt : Instant
+    - -
+    + PickupRequest(requestId : String, pickupLat : double, pickupLon : double,\n    dropoffLat : double, dropoffLon : double, priority : int, createdAt : Instant)
+    + getRequestId() : String
+    + getPickupLat() : double
+    + getPickupLon() : double
+    + getDropoffLat() : double
+    + getDropoffLon() : double
+    + getPriority() : int
+    + getCreatedAt() : Instant
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class DispatchLog <<immutable>> {
+    - final logId : String
+    - final vehicleId : String
+    - final action : String
+    - final timestamp : Instant
+    - final metadata : Map<String, String>
+    - -
+    + DispatchLog(logId : String, vehicleId : String, action : String,\n    timestamp : Instant, metadata : Map<String, String>)
+    + getLogId() : String
+    + getVehicleId() : String
+    + getAction() : String
+    + getTimestamp() : Instant
+    + getMetadata() : Map<String, String>
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+}
+
+package "com.stace.adt" {
+  class FleetDispatchGrid <<ADT>> {
+    - zoneId : String
+    - vehicles : Map<String, VehicleState>
+    - pending : Map<String, PickupRequest>
+    - auditLog : List<DispatchLog>
+    - -
+    + FleetDispatchGrid(zoneId : String)
+    + registerVehicle(t : FleetTelemetry, capacity : int) : void
+    + updateTelemetry(t : FleetTelemetry) : void
+    + submitRequest(r : PickupRequest) : void
+    + assign(requestId : String, vehicleId : String) : void
+    + complete(requestId : String, vehicleId : String) : void
+    + getVehicle(vehicleId : String) : Optional<VehicleState>
+    + availableVehicles() : List<VehicleState>
+    + pendingRequests() : List<PickupRequest>
+    + getAuditLog() : List<DispatchLog>
+    + size() : int
+    - checkRep() : void
+  }
+
+  class VehicleState <<ADT>> {
+    - telemetry : FleetTelemetry
+    - status : VehicleStatus
+    - capacity : int
+    - assignedRequestIds : List<String>
+    - -
+    + VehicleState(t : FleetTelemetry, capacity : int)
+    + withTelemetry(t : FleetTelemetry) : void
+    + assign(requestId : String) : void
+    + release(requestId : String) : void
+    + setStatus(s : VehicleStatus) : void
+    + isAvailable() : boolean
+    + load() : int
+    + getTelemetry() : FleetTelemetry
+    + getStatus() : VehicleStatus
+    + getAssignedRequestIds() : List<String>
+    - checkRep() : void
+  }
+
+  class VehicleStatus <<enumeration>> {
+    IDLE
+    EN_ROUTE
+    CHARGING
+    OFFLINE
+  }
+}
+
+FleetTelemetry -[hidden]right- PickupRequest
+PickupRequest -[hidden]right- DispatchLog
+FleetTelemetry -[hidden]down- FleetDispatchGrid
+FleetDispatchGrid "1" *- - "0..*" VehicleState
+FleetDispatchGrid "1" o- - "0..*" PickupRequest : pending
+FleetDispatchGrid "1" *- - "0..*" DispatchLog : auditLog
+FleetDispatchGrid ..> FleetTelemetry
+VehicleState "1" o- - "1" FleetTelemetry
+VehicleState "*" - -> "1" VehicleStatus
+
+note bottom of FleetDispatchGrid
+  AF(zoneId, vehicles, pending, auditLog) = the dispatch grid of one city zone: every value in
+  vehicles is a fleet vehicle keyed by its id, pending holds requests not yet assigned to a
+  vehicle, and auditLog is the chronological record of dispatch events.
+  RI: no field is null and no key or value is null; every key equals its value's id;
+  a request id is never pending and assigned at the same time; every assigned request id
+  appears in exactly one VehicleState; no vehicle load exceeds its capacity.
+  Representation exposure: getters return unmodifiable copies; checkRep() runs after every mutator.
+end note
+
+note bottom of VehicleState
+  AF(telemetry, status, capacity, assignedRequestIds) = one vehicle whose latest reading is
+  telemetry, whose operating mode is status, which can carry at most capacity orders,
+  and which currently carries the orders in assignedRequestIds.
+  RI: telemetry and status are non-null; capacity > 0; 0 <= assignedRequestIds.size() <= capacity;
+  no duplicate or blank ids; status == OFFLINE or CHARGING implies assignedRequestIds is
+  empty; checkRep() runs after every mutator.
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
