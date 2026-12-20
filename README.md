@@ -339,4 +339,4 @@ If the Python MAPT FastAPI server is stopped or unreachable, `MaptAiClient` time
 
 - **`abdullahkhalid1a2b3c-wq`** — Phase 1 Immutable DTOs (`model`), Phase 2 ANTLR 4 `FleetPolicy` DSL (`dsl`), Phase 3 `ConcurrentDispatchEngine` & `DispatchTask`, Python MAPT FastAPI Bridge (`MAPT/ai_server.py`), `MaptAiClient`, and `Main` live simulation demo.
 - **`Man2006-tech`** — Phase 1 `CityRoadGraph` & `RecursiveDetourRouter` (`routing`), Phase 2 `FleetDispatchGrid` & `VehicleState` ADTs (`adt`), `ConcurrentFleetRepository` & `ZoneDispatchWorker` actor/TOCTOU fix (`concurrency`), concurrency stress/regression tests, `docs/CONCURRENCY_PROOF.md`, `docs/BUG_FIX_LOG.md`, and UML architecture documentation (`docs/uml/`).
-- **`MZunurainTahir` (Muhammad Zun U Rain Tahir — 527352)** — Graph routing ADTs, concurrent dispatch worker integration, rep invariants & Git/UML architecture documentation.
+- **`MZunurainTahir`** — Graph routing ADTs, concurrent dispatch worker integration, rep invariants & Git/UML architecture documentation.
