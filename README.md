@@ -1,5 +1,4 @@
 
-```markdown
 # Smart Fleet Agent (`smart-fleet-agent`)
 
 [![Course](https://img.shields.io/badge/Course-SE314%20Software%20Construction-blue)](#overview)
