@@ -1,0 +1,3 @@
+﻿rule heavy_load_priority priority 12 : when load_kg > 1200 then ASSIGN_HEAVY_ROUTE;
+rule traffic_delay_replan priority 18 : when route_delay_mins > 30 then REPLAN_MAPT_PATH;
+rule tire_pressure_warn priority 14 : when min_tire_psi < 28 then SCHEDULE_TIRE_CHECK;

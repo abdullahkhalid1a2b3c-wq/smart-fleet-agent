@@ -1,0 +1,4 @@
+﻿rule low_battery_reroute priority 10 : when battery_pct < 15 then ROUTE_TO_CHARGER;
+rule critical_battery_hold priority 20 : when battery_pct < 5 then HOLD_DISPATCH;
+rule high_speed_alert priority 15 : when speed_kmh > 95 then LOG_OVERSPEED_WARNING;
+rule overheat_stop priority 25 : when engine_temp_c > 105 then TRIGGER_COOLDOWN_STOP;
