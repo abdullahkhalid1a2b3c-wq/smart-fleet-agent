@@ -1,4 +1,4 @@
-
+![Java Core CI](https://github.com/abdullahkhalid1a2b3c-wq/smart-fleet-agent/actions/workflows/java-ci.yml/badge.svg)
 # STACE Smart Fleet Agent (`smart-fleet-agent`)
 
 An autonomous fleet operations and pickup-delivery dispatch simulation built for **SE314 Software Construction**. It combines a **Java 17** core (immutable DTOs, formal ADTs, recursive detour routing, an ANTLR 4 policy DSL, and a multi-threaded dispatch engine) with a **Python FastAPI** bridge to the Multi-Agent Pointer Transformer (**MAPT**) reinforcement learning layer.
