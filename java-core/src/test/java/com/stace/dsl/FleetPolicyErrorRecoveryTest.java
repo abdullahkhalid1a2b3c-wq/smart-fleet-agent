@@ -1,4 +1,4 @@
-﻿package com.stace.dsl;
+package com.stace.dsl;
 
 import org.junit.jupiter.api.Test;
 
