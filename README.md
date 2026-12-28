@@ -1,3 +1,17 @@
+# STACE - Smart Fleet Agent
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://smart-fleet-agent.vercel.app)
+
+> **Live Demo:** https://smart-fleet-agent.vercel.app
+> Runs directly in the browser via `LOCAL_ROUTER_FALLBACK` (interactive road graph, DSL syntax validation and presets, concurrent batch simulation, and `DispatchLog` with `checkRep()` checks). When connected to the FastAPI backend (`MAPT/ai_server.py`), pass its URL via the `?api=` query parameter to switch to `MAPT-CPU Online`.
+
+### Repository Highlights
+- **`demo-ui/`** - Standalone mission-control web UI deployed on Vercel from the `develop` branch.
+- **`MAPT/`** - Python FastAPI backend (`MAPT/ai_server.py`, port `8000`, `/health` check) containerized via the root `Dockerfile` and `requirements.txt`.
+- **`java-core/`** - Core fleet agent logic and ADTs (**230/230 JUnit 5 tests** passing locally via `mvn test`).
+- **`docs/` & `policies/`** - UML/architecture docs and project policies.
+
+---
 ![Java Core CI](https://github.com/abdullahkhalid1a2b3c-wq/smart-fleet-agent/actions/workflows/java-ci.yml/badge.svg)
 # STACE Smart Fleet Agent (`smart-fleet-agent`)
 
