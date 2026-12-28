@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STACE Smart Fleet Agent — Mission Control</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="mission-shell">
+    <!-- 1. TOP STATUS BAR -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <h1>STACE Autonomous Smart Fleet Agent</h1>
+          <p class="subtitle">SE-314 Software Construction | Dual-Stack Live Dispatch</p>
+        </div>
+      </div>
+
+      <div class="status-cluster">
+        <button id="connPill" class="conn-pill online" type="button" title="Click to toggle simulated backend offline fallback">
+          <span class="pill-led"></span>
+          <span id="connLabel">MAPT-CPU Online</span>
+        </button>
+        <span class="meta-badge">230 / 230 JUnit 5 (-ea)</span>
+        <span class="meta-badge">3 Worker Threads</span>
+        <span id="checkRepBadge" class="meta-badge pass">checkRep(): PASS</span>
+      </div>
+    </header>
+
+    <!-- 2. MAIN WORKSPACE GRID (16:9 single-screen layout) -->
+    <main class="main-grid">
+      <!-- LEFT: INTERACTIVE CITY ROAD GRAPH -->
+      <section class="panel graph-panel">
+        <div class="panel-header">
+          <div>
+            <h2>CityRoadGraph &amp; RecursiveDetourRouter</h2>
+            <span class="panel-hint">Click any road edge to toggle Blocked / Open</span>
+          </div>
+          <div class="route-controls">
+            <label class="mini-select">
+              <span>From</span>
+              <select id="routeStart">
+                <option value="ZONE_ALPHA" selected>ZONE_ALPHA</option>
+                <option value="ZONE_BETA">ZONE_BETA</option>
+                <option value="ZONE_GAMMA">ZONE_GAMMA</option>
+                <option value="CHARGE_HUB">CHARGE_HUB</option>
+              </select>
+            </label>
+            <label class="mini-select">
+              <span>To</span>
+              <select id="routeEnd">
+                <option value="CHARGE_HUB" selected>CHARGE_HUB</option>
+                <option value="ZONE_GAMMA">ZONE_GAMMA</option>
+                <option value="ZONE_BETA">ZONE_BETA</option>
+                <option value="ZONE_ALPHA">ZONE_ALPHA</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="roadGraphSvg" viewBox="0 0 700 320" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="arrowOpen" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto">
+                <polygon points="0 0, 9 3.5, 0 7" fill="#475569" />
+              </marker>
+              <marker id="arrowActive" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto">
+                <polygon points="0 0, 9 3.5, 0 7" fill="#38bdf8" />
+              </marker>
+              <marker id="arrowBlocked" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto">
+                <polygon points="0 0, 9 3.5, 0 7" fill="#ef4444" />
+              </marker>
+            </defs>
+            <g id="edgesLayer"></g>
+            <g id="nodesLayer"></g>
+            <g id="vehiclesLayer"></g>
+          </svg>
+        </div>
+
+        <div class="graph-footer">
+          <div class="detour-readout">
+            <span class="readout-label">Shortest Unblocked Path:</span>
+            <span id="detourPathText" class="readout-value">ZONE_ALPHA → CHARGE_HUB</span>
+            <span id="detourDistBadge" class="dist-badge">4.2 km</span>
+          </div>
+          <div id="vehicleCards" class="vehicle-cards"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: LIVE FLEETPOLICY DSL EDITOR -->
+      <section class="panel dsl-panel">
+        <div class="panel-header">
+          <div>
+            <h2>FleetPolicy ANTLR 4 DSL</h2>
+            <span class="panel-hint">Grammar: WHEN &lt;condition&gt; THEN DISPATCH "&lt;target&gt;";</span>
+          </div>
+          <div class="dsl-toolbar">
+            <select id="dslPresetSelect" class="preset-select" title="Load a domain rule preset">
+              <option value="">-- 12 Domain Presets --</option>
+              <option value="EMERGENCY_CHARGE">EMERGENCY_CHARGE</option>
+              <option value="CHARGE_STATION">CHARGE_STATION</option>
+              <option value="VIP_EXPRESS">VIP_EXPRESS</option>
+              <option value="HIGH_PRIORITY">HIGH_PRIORITY</option>
+              <option value="IDLE_RETURN">IDLE_RETURN</option>
+              <option value="DEFER_QUEUE">DEFER_QUEUE</option>
+              <option value="LONG_HAUL_READY">LONG_HAUL_READY</option>
+              <option value="STANDARD_ZONE">STANDARD_ZONE</option>
+              <option value="RELAY_HANDOFF">RELAY_HANDOFF</option>
+              <option value="BATCH_APPEND">BATCH_APPEND</option>
+              <option value="MAINTENANCE_HOLD">MAINTENANCE_HOLD</option>
+              <option value="ECO_POOL">ECO_POOL</option>
+            </select>
+            <button id="parseApplyBtn" class="btn btn-primary" type="button">Parse &amp; Apply</button>
+          </div>
+        </div>
+
+        <textarea id="dslEditor" class="dsl-editor" spellcheck="false"></textarea>
+
+        <div id="dslStatusRow" class="dsl-status-row"></div>
+        <div id="astBreakdown" class="ast-breakdown"></div>
+      </section>
+    </main>
+
+    <!-- 3. BOTTOM: CONCURRENT DISPATCH CONTROLS, 3-LANE WORKERS & IMMUTABLE DISPATCHLOG -->
+    <section class="panel bottom-panel">
+      <div class="bottom-top-row">
+        <div class="action-buttons">
+          <button id="runBatchBtn" class="btn btn-accent" type="button">Run Concurrent Batch (4 Tasks, 3 Threads)</button>
+          <button id="lowBattBtn" class="btn btn-warn" type="button">Trigger Low-Battery Emergency</button>
+          <button id="invalidDslBtn" class="btn btn-danger" type="button">Test Invalid DSL Syntax</button>
+          <button id="resetGridBtn" class="btn btn-ghost" type="button">Reset Grid</button>
+        </div>
+
+        <div class="worker-strip">
+          <div class="worker-lane" id="worker-1">
+            <span class="worker-name">Worker-1</span>
+            <span class="worker-state idle">IDLE</span>
+          </div>
+          <div class="worker-lane" id="worker-2">
+            <span class="worker-name">Worker-2</span>
+            <span class="worker-state idle">IDLE</span>
+          </div>
+          <div class="worker-lane" id="worker-3">
+            <span class="worker-name">Worker-3</span>
+            <span class="worker-state idle">IDLE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Request ID</th>
+              <th>Vehicle</th>
+              <th>Prio</th>
+              <th>Matched DSL / Action</th>
+              <th>Zone</th>
+              <th>Source</th>
+              <th>Conf.</th>
+              <th>Detour</th>
+              <th>Invariant</th>
+            </tr>
+          </thead>
+          <tbody id="dispatchLogBody">
+            <tr class="empty-row">
+              <td colspan="10">No dispatch events yet — click "Run Concurrent Batch" to execute 4 tasks across 3 worker threads.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
