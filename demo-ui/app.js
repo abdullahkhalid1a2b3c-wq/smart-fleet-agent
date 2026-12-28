@@ -1,7 +1,11 @@
 (() => {
   "use strict";
 
-  const MAPT_BASE = "http://127.0.0.1:8000";
+  const apiParam = new URLSearchParams(window.location.search).get("api");
+  const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const BACKEND_URL = apiParam
+    ? apiParam.trim().replace(/\/+$/, "")
+    : (isLocalHost ? "http://127.0.0.1:8000" : "");
 
   const ZONE_COORDS = {
     ZONE_ALPHA: { x: 130, y: 95 },
@@ -362,7 +366,7 @@
   // 4. MAPT FastAPI Bridge + LOCAL_ROUTER_FALLBACK
   // =========================================================================
   async function checkBackendHealth() {
-    if (state.simulatedOffline) {
+    if (state.simulatedOffline || !BACKEND_URL) {
       state.backendReachable = false;
       renderConnectionStatus();
       return;
@@ -370,7 +374,7 @@
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 1200);
-      const res = await fetch(`${MAPT_BASE}/health`, { signal: ctrl.signal });
+      const res = await fetch(`${BACKEND_URL}/health`, { signal: ctrl.signal });
       clearTimeout(timer);
       state.backendReachable = res.ok;
     } catch {
@@ -380,11 +384,11 @@
   }
 
   async function queryMaptOrFallback(vehicle, request) {
-    if (!state.simulatedOffline) {
+    if (!state.simulatedOffline && BACKEND_URL) {
       try {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 1800);
-        const res = await fetch(`${MAPT_BASE}/dispatch`, {
+        const res = await fetch(`${BACKEND_URL}/dispatch`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: ctrl.signal,

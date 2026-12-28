@@ -1,7 +1,7 @@
 """
 Lightweight CORS-enabled launcher for the STACE Mission-Control Demo UI.
 Imports the untouched FastAPI app from MAPT/ai_server.py and enables browser
-requests from http://127.0.0.1:5500 (or any local origin) to http://127.0.0.1:8000.
+requests from configurable ALLOWED_ORIGINS (defaulting to '*' for demo use).
 """
 
 import os
@@ -18,9 +18,16 @@ if str(MAPT_DIR) not in sys.path:
 
 from ai_server import app  # noqa: E402
 
+raw_origins = os.environ.get("ALLOWED_ORIGINS", "*").strip()
+allowed_origins = (
+    ["*"]
+    if raw_origins == "*" or not raw_origins
+    else [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -31,4 +38,5 @@ if __name__ == "__main__":
     os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     os.environ.setdefault("MKL_NUM_THREADS", "1")
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")

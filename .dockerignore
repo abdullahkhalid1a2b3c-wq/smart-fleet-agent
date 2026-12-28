@@ -1,0 +1,9 @@
+java-core/
+.git/
+MAPT/venv/
+venv/
+**/__pycache__/
+*.mp4
+*.zip
+*.log
+.env
